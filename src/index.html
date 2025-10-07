@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promax Efficiency</title>
+  <!-- <link href="dist/output.css" rel="stylesheet"> -->
+  <link href="./output.css" rel="stylesheet">
+</head>
+
+<!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script> -->
+<header class="bg-white">
+  <nav aria-label="Global" class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
+    <div class="flex lg:flex-1">
+      <a href="#" class="-m-1.5 p-1.5">
+        <!-- <span class="sr-only">Your Company</span> -->
+        <img src="./images/logo.png" alt="" class="h-30 w-auto" />
+      </a>
+    </div>
+    <div class="flex lg:hidden">
+      <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-400">
+        <span class="sr-only">Open main menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+          <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+    <el-popover-group class="hidden lg:flex lg:gap-x-12">
+      <div class="relative">
+        <button popovertarget="desktop-menu-product" class="flex items-center gap-x-1 text-[18px] font-bold text-black">
+          Product
+          <!-- <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="size-5 flex-none text-gray-500">
+            <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
+          </svg> -->
+        </button>
+      </div>
+
+      <a href="#" class="text-[18px] font-bold text-black">Features</a>
+      <a href="#" class="text-[18px] font-bold text-black">Marketplace</a>
+      <a href="#" class="text-[18px] font-bold text-black">Company</a>
+    </el-popover-group>
+
+  </nav>
+  <el-dialog>
+    <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
+      <div tabindex="0" class="fixed inset-0 focus:outline-none">
+        <el-dialog-panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-100/10">
+          <div class="flex items-center justify-between">
+            <a href="#" class="-m-1.5 p-1.5">
+              <span class="sr-only">Your Company</span>
+              <img src="./images/logo.png" alt="" class="h-24 w-auto" />
+            </a>
+            <button type="button" command="close" commandfor="mobile-menu" class="-m-2.5 rounded-md p-2.5 text-gray-400">
+              <span class="sr-only">Close menu</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-slot="icon" aria-hidden="true" class="size-6">
+                <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div class="mt-6 flow-root">
+            <div class="-my-6 divide-y divide-white/10">
+              <div class="space-y-2 py-6">
+                <div class="-mx-3">
+                  <button type="button" command="--toggle" commandfor="products" class="flex w-full items-center justify-between rounded-lg py-2 pr-3.5 pl-3 text-base/7 font-bold text-black hover:bg-white/5">
+                    Product
+                    <!-- <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="size-5 flex-none in-aria-expanded:rotate-180">
+                      <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd" />
+                    </svg> -->
+                  </button>
+                  <el-disclosure id="products" hidden class="mt-2 block space-y-2">
+                    <a href="#" class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-white hover:bg-white/5">Analytics</a>
+                    <a href="#" class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-white hover:bg-white/5">Engagement</a>
+                    <a href="#" class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-white hover:bg-white/5">Security</a>
+                    <a href="#" class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-white hover:bg-white/5">Integrations</a>
+                    <a href="#" class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-white hover:bg-white/5">Automations</a>
+                    <a href="#" class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-white hover:bg-white/5">Watch demo</a>
+                    <a href="#" class="block rounded-lg py-2 pr-3 pl-6 text-sm/7 font-semibold text-white hover:bg-white/5">Contact sales</a>
+                  </el-disclosure>
+                </div>
+                <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-bold text-black hover:bg-white/5">Features</a>
+                <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-bold text-black hover:bg-white/5">Marketplace</a>
+                <a href="#" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-bold text-black hover:bg-white/5">Company</a>
+              </div>
+            </div>
+          </div>
+        </el-dialog-panel>
+      </div>
+    </dialog>
+  </el-dialog>
+</header>
+
+
+<body class="bg-white ">
+  <div class="">
+    <h1 class="text-[#2a1f1a] text-5xl font-bold py-2 px-6 lg:px-10 leading-tight ">
+      <!-- Mobile: full text -->
+      <span class="md:hidden">
+        The Hidden World Of <span class="text-[#354004]">Mushrooms</span>
+      </span>
+    
+      <!-- MD+: split into two lines -->
+      <span class="hidden md:block">
+        Excellence in Farming &
+      </span>
+      <span class="hidden md:block text-[#354004]">
+        Mushroom Cultivation
+      </span>
+    </h1>
+    
+    <div class=" lg:w-3xl">
+      <h1 class="py-3 px-6 lg:px-11 lg:text-[18px]">
+        At Promax Efficiency, we combine traditional farming practices with innovative mushroom cultivation techniques. Our farm is dedicated to sustainable agriculture, producing premium quality mushrooms alongside our diverse
+      </h1>
+    </div>
+    
+    <div class="flex flex-col items-center w-full md:flex-row justify-start lg:my-2">
+      <button onclick="document.getElementById('targetDiv').scrollIntoView({ behavior: 'smooth' })" class="flex items-center justify-center gap-2 bg-[#354004] w-72 lg:w-55 h-11 text-white my-2 border-2  rounded-xl md:mx-6 lg:mx-10">
+        Explore Our Farm
+    
+        <svg xmlns="http://www.w3.org/2000/svg" 
+             fill="none" 
+             viewBox="0 0 24 24" 
+             stroke="currentColor" 
+             class="w-4 h-4">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                d="M9 5l7 7-7 7" />
+        </svg>
+        
+      </button>
+      
+      <!-- <button class=" w-72 lg:w-55 h-11 text-black border rounded-xl shadow-2xl hover:bg-red-500 hover:text-white">
+        Our Products
+      </button> -->
+    </div>
+
+    <div class="flex flex-col lg:flex-row lg:justify-between ">
+      <div class="lg:w-6/11">
+        <h1 class="text-[#2a1f1a] text-3xl font-bold pt-15 px-5 lg:px-10 leading-tight">
+          From Farm to Market
+        </h1>
+        <h1 class="py-3 px-6 lg:px-10  w-auto">
+          Mushroom cultivation is an integral part of Promax Efficiency. We utilize advanced growing techniques and sustainable practices to produce a variety of premium mushrooms year-round. Our controlled environment ensures consistent quality while our commitment to organic methods delivers exceptional flavor and nutrition.
+        </h1>
+        <button onclick="document.getElementById('targetDiv2').scrollIntoView({ behavior: 'smooth' })" class=" w-36 h-9 text-black border rounded-xl shadow-2xl ml-5 lg:ml-10 lg:mt-3 hover:bg-red-500">
+          Learn More
+        </button>
+      </div>
+      
+      <div class="w-auto h-80 mx-6 mt-5 rounded-2xl lg:w-1/3  lg:mr-10">
+        <img src="./images/beautiful-mushrooms-growing-in-forest-floor-with-d.jpg" alt="" class="w-full h-full object-cover rounded-2xl" />
+      </div>
+    </div>
+
+    <!-- Services Section -->
+    <h1 class="text-[#2a1f1a] text-3xl font-bold pt-10 px-5 leading-tight text-center lg:pt-20">
+      What We Offer
+    </h1>
+    <h1 class="py-3 px-6 text-center">
+      Comprehensive agricultural services with specialized mushroom cultivation expertise
+    </h1>
+    <div id="targetDiv" class="flex flex-col lg:flex-row lg:items-center lg:justify-center w-full">
+
+      <div class="bg-[#f8f1e7] h-80 rounded-2xl mx-6 lg:w-1/3 p-6 hover:shadow-lg transition-shadow flex flex-col justify-between">
+        <div>
+          <div class="h-16 w-16 mb-6">
+            <img src="./images/literature_32px.png" alt="" />
+          </div>
+          <h1 class="text-2xl font-medium mb-3">Mushroom Cultivation</h1>
+          <p class="text-sm text-gray-700 line-clamp-4">
+            State-of-the-art growing facilities producing oyster, shiitake, and specialty mushroom varieties with consistent quality and supply.
+          </p>
+        </div>
+        <button class="flex items-center gap-2 font-medium mt-4">
+          Learn More
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+               stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+      
+
+      <div class="bg-[#f8f1e7] h-80 rounded-2xl mx-6 lg:w-1/3 p-6 my-3 hover:shadow-lg transition-shadow flex flex-col justify-between">
+        <div>
+          <div class="h-16 w-16">
+            <img src="./images/leaf_24px.png" alt="" />
+          </div>
+          <h1 class="text-2xl font-medium mb-3">Sustainable Farming</h1>
+          <p class="text-sm text-gray-700 line-clamp-4">
+            Eco-friendly agricultural practices that prioritize soil health, water conservation, and biodiversity across our farm operations.
+          </p>
+        </div>
+        <button class="flex items-center gap-2 font-medium mt-4">
+          Learn More
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+               stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+      
+
+      <div class="bg-[#f8f1e7] h-80 rounded-2xl mx-6 lg:w-1/3 p-6 hover:shadow-lg transition-shadow flex flex-col justify-between">
+        <div>
+          <div class="h-16 w-16 mb-6">
+            <img src="./images/user_account_30px.png" alt="" />
+          </div>
+          <h1 class="text-2xl font-medium mb-3">Wholesale Partnerships</h1>
+          <p class="text-sm text-gray-700 line-clamp-4">
+            Reliable supply partnerships with restaurants, markets, and distributors seeking premium farm-fresh produce and mushrooms.
+          </p>
+        </div>
+        <button class="flex items-center gap-2 font-medium mt-4 pointer">
+          Learn More
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+               stroke="currentColor" class="w-4 h-4">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="targetDiv2" class="my-6 bg-[#f8f1e7] w-auto h-80 rounded-2xl mx-6 lg:mt-3 group hover:shadow-lg transition-shadow flex flex-col justify-center items-center">
+      <h1 class="px-7 py-4 text-2xl font-medium">
+        Stay Updated with Our Farm
+      </h1>
+      <div class="md:w-xl ">
+        <h1 class="px-7">
+          Receive updates on seasonal harvests, new mushroom varieties, farm events, and special offers delivered to your inbox.
+        </h1>
+      </div>
+      <div class="flex flex-col md:flex-row w-full h-auto items-center justify-center gap-4">
+        <input
+          type="email"
+          id="nameInput"
+          placeholder="Enter your email"
+          class="px-4 py-2 mt-4 rounded-md border border-input bg-background h-10 w-2/5 md:w-2/5"
+        />
+        <button onclick="handleClick()" class="bg-[#354004] rounded-md text-white h-10 w-2/5 md:mt-4 md:w-1/7">
+          Subscribe
+        </button>
+      </div>
+    </div>
+    
+
+    <div class="flex flex-col  w-full h-auto lg:flex-row lg:h-5xl border-t-1">
+      <div class=" w-auto h-auto mx-6 lg:w-1/3 lg:mt-6">
+        <h1 class="font-bold text py-3 text-[19px]">Promax Efficiency</h1>
+        <h1>
+          Connecting people with the fascinating world of fungi through education, community, and sustainable practices.
+        </h1>
+      </div>
+
+      <div class=" w-auto h-auto mx-6 lg:w-1/3 lg:mt-6">
+        <h1 class="font-semibold text pt-4 text-[19px]">Explore</h1>
+        <h1 class="pt-3">
+          Species Guide <br>Foraging Tips <br>Seasonal Calendar <br>Safety Guidelines
+        </h1>
+      </div>
+
+      <div class=" w-auto h-auto mx-6 lg:w-1/3 lg:mt-6">
+        <h1 class="font-semibold text pt-4 text-[19px]">Community</h1>
+        <h1 class="pt-3">
+          Forums <br>Events <br>Workshops <br>Local Groups
+        </h1>
+      </div>
+
+      <div class=" w-auto h-auto mx-6 lg:w-1/3 lg:mt-6">
+        <h1 class="font-semibold text pt-4 text-[19px]">Resources</h1>
+        <h1 class="pt-3">
+          Field Guides <br>Research Papers <br>Photography tips <br>Conservation
+        </h1>
+      </div>
+    </div>
+
+    <div class="flex w-full h-/5 bg-amber-50 justify-center lg:mt-2 border-t-1">
+      <h1>© Promax Efficiency. All rights reserved.</h1>
+    </div>
+    
+  </div>
+
+
+  <script>
+    function handleClick() {
+      const input = document.getElementById("nameInput");
+      const value = input.value.trim();
+
+      if (value == ''){
+        alert('Enter your email')
+      } else{
+        alert('Thank you for subscribing')
+      }
+
+  
+      // Clear input
+      input.value = "";
+
+    }
+  </script>
+
+</body>
+
+</html>
